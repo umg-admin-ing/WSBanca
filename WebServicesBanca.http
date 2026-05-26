@@ -1,0 +1,6 @@
+@WebServicesBanca_HostAddress = http://localhost:5294
+
+GET {{WebServicesBanca_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

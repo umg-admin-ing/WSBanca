@@ -12,21 +12,14 @@ namespace WebServicesBanca.Services
             var connectionString =
                 configuration["MongoDB:ConnectionString"];
 
-            var mongoClientSettings =
+            var settings =
                 MongoClientSettings.FromConnectionString(connectionString);
 
-            mongoClientSettings.ServerApi =
-                new ServerApi(ServerApiVersion.V1);
+            settings.UseTls = true;
 
-            mongoClientSettings.UseTls = true;
+            settings.AllowInsecureTls = false;
 
-            mongoClientSettings.ConnectTimeout =
-                TimeSpan.FromSeconds(30);
-
-            mongoClientSettings.SocketTimeout =
-                TimeSpan.FromSeconds(30);
-
-            var client = new MongoClient(mongoClientSettings);
+            var client = new MongoClient(settings);
 
             var database = client.GetDatabase(
                 configuration["MongoDB:DatabaseName"]);
@@ -44,12 +37,12 @@ namespace WebServicesBanca.Services
 
         public async Task CreateLogAsync(LogEntry log)
         {
-            var lastLog = await _logsCollection
+            var ultimo = await _logsCollection
                 .Find(_ => true)
                 .SortByDescending(x => x.Id)
                 .FirstOrDefaultAsync();
 
-            log.Id = lastLog == null ? 1 : lastLog.Id + 1;
+            log.Id = ultimo == null ? 1 : ultimo.Id + 1;
 
             log.Fecha = DateTime.UtcNow;
 

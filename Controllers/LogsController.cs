@@ -18,19 +18,17 @@ namespace WebServicesBanca.Controllers
         [HttpGet]
         public async Task<ActionResult<List<LogEntry>>> GetLogs()
         {
-            var logs = await _mongoService.GetLogsAsync();
-
-            return Ok(logs);
+            return await _mongoService.GetLogsAsync();
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreateLog(LogEntry log)
+        public async Task<IActionResult> CreateLog(LogEntry log)
         {
             await _mongoService.CreateLogAsync(log);
 
             return Ok(new
             {
-                mensaje = "Log guardado correctamente"
+                mensaje = "Log guardado"
             });
         }
     }
